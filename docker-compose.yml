@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-carecart}
+      POSTGRES_USER: ${POSTGRES_USER:-carecart}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-carecart_local_only}
+    volumes:
+      - carecart-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-carecart}:${POSTGRES_PASSWORD:-carecart_local_only}@db:5432/${POSTGRES_DB:-carecart}
+      PORT: 3000
+    ports:
+      - "${APP_PORT:-3000}:3000"
+
+volumes:
+  carecart-postgres:
+    name: carecart-postgres

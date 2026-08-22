@@ -1,0 +1,12 @@
+node_modules
+.pnpm-store
+dist
+.git
+.env
+.env.*
+!.env.example
+*.log
+coverage
+.DS_Store
+docker-compose*.local.yml
+drizzle/legacy-mysql

@@ -1,0 +1,28 @@
+# Project TODO
+
+- [x] Create OTC-only healthcare storefront shell with responsive navigation and polished deep teal/navy, warm off-white, coral/amber visual system
+- [x] Add visible medication-safety notices and non-diagnostic demo-store messaging
+- [x] Add PostgreSQL/Drizzle schema for categories, products, orders, and order items with relations and indexes
+- [x] Add idempotent demo catalog seed data with common OTC medicines, prices, stock, dosage/form, ingredients, warnings, and hosted image URLs
+- [x] Add catalog database helpers and tRPC procedures for categories, featured products, browse/search/filter, product detail, related products, and order history
+- [x] Add server-side order validation, stock checks, total calculation, and simulated checkout order creation
+- [x] Generate and host clean generic non-infringing medicine product imagery outside the frontend asset tree
+- [x] Implement responsive home page with hero, safety notice, categories, featured products, and service/trust strip
+- [x] Implement catalog browsing with search, filters, sorting, loading, error, empty, and out-of-stock states
+- [x] Implement product detail page with related products, ingredients, warnings, quantity controls, and add-to-cart flow
+- [x] Implement persistent client-side cart with quantity controls, removal, subtotal, shipping, and checkout CTA
+- [x] Implement simulated checkout form, validation, server-calculated totals, success state, and demo-payment disclosure
+- [x] Implement authenticated demo order history and graceful sign-in prompt when unavailable
+- [x] Add multi-stage Dockerfile for production build and runtime
+- [x] Add Docker Compose PostgreSQL service, named volume, health check, app service, and documented environment variables
+- [x] Add a Docker environment template and .dockerignore with safe local deployment instructions
+- [x] Add Vitest coverage for catalog access, invalid quantity rejection, stock validation, server total calculation, and order creation
+- [x] Run type checks, tests, build, and browser verification at desktop and mobile breakpoints
+- [x] Review final safety/accessibility states and prepare delivery instructions
+- [x] Provide executable PostgreSQL migration, seed, and verification workflow for a real local Docker PostgreSQL database path (runtime execution remains for the user’s machine because Docker/PostgreSQL binaries are unavailable in this sandbox)
+- [x] Add explicit catalog loading and error states instead of silently hiding query state
+- [x] Use the server-created order ID in the checkout success state
+- [x] Clarify local environment template naming because direct .env.example creation is restricted; keep validated docker.env.template
+- [x] Add a catalog-access test for graceful public reads when the database is unavailable
+- [x] Add a successful order-preparation test covering stock validation, line totals, and server total output
+- [x] Document final accessibility and safety review outcomes for focus states, labels, alt text, contrast, and notices
